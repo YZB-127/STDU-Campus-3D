@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新旧场馆对照 · 石家庄铁道大学校本部</title>
+<style>
+:root{--ink:#162f34;--sub:#4d6265;--paper:#f6f5ef;--red:#a93727;--line:#cbd0c9;--n:"Cascadia Mono",Consolas,monospace;--song:"Noto Serif SC","Source Han Serif SC",STZhongsong,SimSun,serif;--size:clamp(19px,4.6vw,90px)}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:15px/1.7 "Microsoft YaHei","PingFang SC",sans-serif;max-width:2000px;padding:0 var(--size);min-width:295px}
+button,a{color:inherit;touch-action:manipulation}
+a{text-underline-offset:4px;text-decoration-thickness:1px}
+button{border:1px solid var(--line);border-radius:3px;padding:9px 16px;background:transparent;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover:not([aria-pressed=true]){color:var(--red);border-color:var(--red)}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid #ac3922;outline-offset:4px}
+header,.lead,.bar,.opts,footer,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-block:18px;border-bottom:1px solid var(--line)}
+header a{display:flex;align-items:center;gap:11px;font-weight:600;text-decoration:none}
+header b{color:var(--red);margin-right:5px}
+header span{font:12px var(--n);letter-spacing:1px}
+.lead{margin:clamp(26px,5vh,62px) 0 22px;align-items:end}
+.eyebrow,output,.tag{font:12px/1.3 var(--n);letter-spacing:.12em;color:var(--red)}
+h1,h2{font:650 clamp(29px,3vw,52px)/1.28 var(--song);margin:6px 0 0;letter-spacing:.018em}
+h2{font-size:clamp(21px,1.52vw,30px);margin-bottom:15px}
+.switch,.opts{gap:6px}
+.switch button{font-size:15px;min-width:130px}
+.switch span{font:12px var(--n);margin-right:9px;opacity:.85}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(252px,20vw,348px);align-items:start;gap:clamp(24px,3.1vw,70px);padding-bottom:36px}
+figure{margin:0;min-width:0}
+#compare{--pct:50%;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:5/3;background:#d1d7ce;cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#compare img{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+#grip{position:absolute;inset:0 auto 0 var(--pct);width:2px;background:white;box-shadow:0 0 6px #0009;transform:translateX(-50%);pointer-events:none}
+#grip span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border:1px solid #fff8;color:var(--ink);background:white;box-shadow:0 3px 10px #0003;border-radius:50%}
+#compare[data-end] #grip{visibility:hidden}
+.legend{position:absolute;top:16px;line-height:1;background:#10262be8;color:#fff;font-size:14px;padding:11px 16px;border-radius:2px;pointer-events:none}
+.legacy{left:16px}
+.proposed{right:16px;background:#913521f0}
+.bar{margin-top:14px;flex-wrap:wrap}
+.bar button{font-size:13px;padding:8px 14px;min-height:40px}
+output{letter-spacing:.04em;color:var(--sub)}
+figcaption{font-size:13px;color:var(--sub);margin-top:13px}
+aside{border-top:2px solid var(--ink);padding-top:18px}
+p{margin:0 0 14px;color:var(--sub);text-align:justify}
+.detail{padding-top:23px;margin-top:22px;border-top:1px solid var(--line)}
+.detail b{color:var(--red);font-size:14px}
+.detail p{margin-top:6px;font-size:14px}
+.tag{display:block;margin:0 0 10px}
+.pair{display:flex;gap:18px;flex-wrap:wrap;margin:11px 0 4px;font-size:13px}
+.pair a::after,footer a::after{content:' ↗';font:14px var(--n)}
+footer{border-top:1px solid var(--line);padding:19px 0 32px;align-items:baseline;font-size:13px;color:var(--sub);flex-wrap:wrap}
+footer a{white-space:nowrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:1120px){main{grid-template-columns:minmax(0,1fr)}aside{display:grid;gap:5vw;grid-template-columns:1fr 1fr}.detail{margin:0;padding:0;border:none}}
+@media(max-width:720px){header span{display:none}.lead{display:block;margin:24px 0 14px}.switch{justify-content:start;margin-top:16px}.switch button{flex:1;min-width:0;padding:8px 6px;font-size:14px}.bar{gap:9px}.bar button{padding:8px 14px}.legend{padding:7px 10px;font-size:12px;top:9px}.legacy{left:9px}.proposed{right:9px}#grip span{width:36px;height:36px}figcaption{font-size:12px;margin-top:6px}h1{margin-top:4px}main{gap:23px;padding-bottom:15px}aside{display:block}.detail{margin-top:21px}output{font-size:12px}footer nav{gap:13px}p{font-size:14px}}
+@media(max-width:395px){.bar button{padding:7px 10px}.switch span{margin-right:5px}header a{font-size:13px}}
+</style>
+</head>
+<body>
+<header><a href="./00_校园导览.html"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M22 11H2m8-8-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span style="font:inherit;display:inline;letter-spacing:normal"><b>铁大</b> 校本部导览</span></a><span>SHIJIAZHUANG TIEDAO UNIVERSITY</span></header>
+<div class="lead">
+ <div><div class="eyebrow">01 / 02　·　CAMPUS ARCHIVE</div><h1>新旧场馆对照</h1></div>
+ <div class="switch" role="group" aria-label="切换机位">
+  <button type="button" data-key="P98" aria-pressed="true"><span>P98</span>院落俯视</button>
+  <button type="button" data-key="P32" aria-pressed="false"><span>P32</span>门前街景</button>
+ </div>
+</div>
+<main>
+<figure>
+ <div id="compare" role="slider" aria-label="调整左侧旧馆画面所占比例" aria-describedby="guide" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+  <img id="after" alt="按学校方案复原的融创和活动中心" draggable="false">
+  <img id="before" alt="旧馆及游泳教学场" draggable="false">
+  <div aria-hidden="true" id="grip"><span><svg width="24" height="15" viewBox="0 0 24 15"><path stroke="currentColor" stroke-width="2" fill="none" d="m8 2-5.5 5.5L8 13m8-11 5.5 5.5L16 13"/></svg></span></div>
+  <div class="legend legacy">原场馆</div><div class="legend proposed">融创方案</div>
+ </div>
+ <div class="bar"><div class="opts" role="group" aria-label="分隔线预设"><button data-val="100">只看旧馆</button><button data-val="50">对半看</button><button data-val="0">只看新馆</button></div><output id="number" aria-live="off">旧馆 50%　/　方案 50%</output></div>
+ <figcaption id="guide">在图中左右拖动，或选中图像后按左右键微调。按 Home 或 End 可查看整张图。</figcaption>
+</figure>
+<aside>
+ <div>
+  <span class="tag" id="viewcode">P98 / AERIAL</span>
+  <h2 id="name">十八栋东侧的院落</h2>
+  <p id="notes">从东南方俯瞰，左边是十八栋和西操场。原来的游泳教学场和体育馆所在的位置，换成了带橙色端墙的融创中心、连廊、中庭和体育馆。</p>
+  <div class="pair"><a target="_blank" rel="noopener" id="oldlink">旧馆原图</a><a target="_blank" rel="noopener" id="newlink">方案原图</a></div>
+ </div>
+ <div class="detail">
+  <b>取景与依据</b>
+  <p>两幅图均由 Blender 渲染，机位、镜头与日照相同。旧馆参考早期全景和历史卫星影像，周边仍用主工程的街景。新馆参考校方 2026 年 1 月公布的效果图，实际竣工细节待核对。</p>
+  <p>在主工程的「漫游」与「旧馆对照」场景中选同一台相机，即可自行调整视角。</p>
+ </div>
+</aside>
+</main>
+<footer><span>石家庄铁道大学校本部　/　外观复原</span><nav><a target="_blank" rel="noopener" href="https://xcbnew.stdu.edu.cn/news/2026-01-15-01">校方效果图</a><a target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/">历史影像</a><a target="_blank" rel="noopener" href="https://www.douyin.com/video/7544285124527967540">骑行 02:17</a></nav></footer>
+<noscript>请允许浏览器运行本地 JavaScript，也可打开「导览资源 / 旧馆」与「校园图集」内的 P98、P32 原图。</noscript>
+<script>
+const el=id=>document.getElementById(id),pane=el('compare'),views={
+ P98:['P98_融创和活动中心.jpg','P98 / AERIAL','十八栋东侧的院落',el('notes').textContent],
+ P32:['P32_活动中心体育馆.jpg','P32 / STREET','体育馆南侧入口','从停车位前向北看。旧馆的红色檐口、金色馆名和水平窗带换成方案中的浅色穿孔外墙、方窗与内退玻璃门廊。两侧树木保留，便于辨认同一位置。']
+}
+let ratio=50,drag=null
+function position(p){
+ ratio=Math.min(100,Math.max(0,Math.round(p)))
+ pane.style.setProperty('--pct',ratio+'%')
+ pane.toggleAttribute('data-end',ratio===0||ratio===100)
+ pane.setAttribute('aria-valuenow',ratio)
+ const text='旧馆 '+ratio+'%　/　方案 '+(100-ratio)+'%'
+ pane.setAttribute('aria-valuetext',text);el('number').textContent=text
+ for(const n of document.querySelectorAll('[data-val]'))n.setAttribute('aria-pressed',ratio===+n.dataset.val)
+ const margin=pane.clientWidth>600?19:33
+ document.querySelector('.legacy').hidden=ratio<margin
+ document.querySelector('.proposed').hidden=ratio>100-margin
+}
+function setView(key){
+ const [file,angle,name,info]=views[key]
+ el('before').src=el('oldlink').href='./导览资源/旧馆/'+key+'.jpg'
+ el('after').src=el('newlink').href='./校园图集/'+file
+ el('notes').textContent=info;el('name').textContent=name;el('viewcode').textContent=angle
+ el('before').alt=name+' · 原场馆';el('after').alt=name+' · 融创和活动中心方案'
+ document.querySelector('.eyebrow').textContent=(key==='P98'?'01':'02')+' / 02　·　CAMPUS ARCHIVE'
+ for(const n of document.querySelectorAll('[data-key]'))n.setAttribute('aria-pressed',n.dataset.key===key)
+ position(ratio)
+}
+function at(e){const r=pane.getBoundingClientRect();position(100*(e.clientX-r.left)/r.width)}
+pane.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;drag=e.pointerId;pane.setPointerCapture(drag);at(e)})
+pane.addEventListener('pointermove',e=>{if(e.pointerId===drag)at(e)})
+pane.addEventListener('lostpointercapture',()=>{drag=null})
+pane.addEventListener('keydown',e=>{
+ const change={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1,PageUp:10,PageDown:-10,Home:-100,End:100}
+ if(Object.hasOwn(change,e.key)){position(ratio+change[e.key]);e.preventDefault()}
+})
+for(const n of document.querySelectorAll('[data-val]'))n.onclick=()=>position(+n.dataset.val)
+for(const n of document.querySelectorAll('[data-key]'))n.onclick=()=>{setView(n.dataset.key);history.replaceState(null,'','#'+n.dataset.key)}
+window.addEventListener('resize',()=>position(ratio))
+window.addEventListener('hashchange',()=>setView(location.hash==='#P32'?'P32':'P98'))
+setView(location.hash==='#P32'?'P32':'P98')
+</script>
+</body>
+</html>

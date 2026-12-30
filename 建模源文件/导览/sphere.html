@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11272e">
+<title>校本部 · 360° 模型全景</title>
+<style>
+:root{--ink:#162f34;--sub:#54696b;--paper:#f6f5ef;--red:#aa3b2c;--rule:#d6d8cf;--unit:clamp(22px,3.8vw,86px);--nav:69px;--display:"Noto Serif SC","Source Han Serif SC",STZhongsong,SimSun,serif;--digits:"Cascadia Mono",Consolas,monospace}
+*,*:before,*:after{box-sizing:border-box}
+body,button,input{font:15px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink)}
+body,h1,h2,p,figure,dialog{margin:0}
+body{background:#10242c;overscroll-behavior:none;overflow:hidden;height:100vh;height:100dvh;display:flex;flex-direction:column}
+button,a{appearance:none;background:none;border:0;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:hover,a:hover{color:var(--red)}
+button:disabled{opacity:.45;cursor:wait}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ec9d55;outline-offset:3px}
+svg{width:20px;height:20px;stroke-width:1.75;flex:none}
+svg,span,b{pointer-events:none}
+#top{display:flex;align-items:center;justify-content:space-between;padding:0 var(--unit);background:var(--paper);height:var(--nav);flex:none;gap:12px}
+#top a{font-weight:600;min-height:44px;gap:13px}
+#top .title{font:650 20px/1.36 var(--display);letter-spacing:.05em}
+#top .title b{font-weight:700;color:var(--red);margin-right:5px}
+.sep{display:inline-block;width:1px;height:16px;background:#c8ccc5}
+.tag{font:12px/1.43 var(--digits);letter-spacing:.12em;color:var(--sub)}
+.tools{display:flex;align-items:center;gap:17px}
+#top button{min-height:44px}
+#aboutButton{gap:6px}
+#indexButton{background:var(--ink);color:white;min-width:125px;border-radius:4px;padding:0 16px}
+#indexButton:hover{background:#28535b}
+#full,#aboutButton{min-width:32px}
+main{position:relative;isolation:isolate;flex:1 1 0;min-height:0;background:#203c43;color:white}
+#world{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab;outline-offset:-4px;z-index:0}
+#world.drag{cursor:grabbing}
+main:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0b192d33,transparent 18%,transparent 63%,#08191eb8 96%,#07171fc7);z-index:1}
+#under{position:absolute;inset:0;background-position:center;background-size:cover;z-index:-1;filter:brightness(.65)}
+#hud{position:absolute;left:var(--unit);right:var(--unit);bottom:calc(max(25px,env(safe-area-inset-bottom)) + 1.2vh);z-index:4;display:flex;justify-content:space-between;align-items:end;gap:24px;pointer-events:none}
+#hud nav,#hud a{pointer-events:auto}
+.counter,#azimuth{font:13px/1.35 var(--digits);letter-spacing:.08em}
+.counter{color:#e5e8e2}
+#part{letter-spacing:.115em;font-size:14px;font-weight:500}
+#part:before{content:"";display:inline-block;vertical-align:middle;width:25px;height:1px;background:#ffffffa6;margin:0 14px}
+h1{font:670 clamp(28px,3.2vw,59px)/1.34 var(--display);letter-spacing:.01em;margin:5px 0 12px}
+#info{text-shadow:0 1px 6px #16252a9c}
+#info a{font-size:14px;border-bottom:1px solid #ffffff85;min-height:32px;gap:5px}
+#info a:hover{color:#fff9da;border-color:currentColor}
+#info svg{width:15px;height:15px}
+#linkModel{margin-right:21px}
+#step{display:flex;align-items:center;gap:10px}
+#step button{background:#102a31b8;border:1px solid #fff9;color:white;border-radius:100px;height:52px;padding:0 22px;gap:11px;backdrop-filter:blur(13px)}
+#step #next{background:var(--paper);color:var(--ink);font-weight:600}
+#step button:hover,#step #next:hover{background:var(--red);color:white;border-color:#fff9}
+#change{position:absolute;right:var(--unit);top:50%;transform:translateY(-55%);z-index:5;display:flex;flex-direction:column;gap:1px;align-items:stretch;color:white;background:#112933c9;backdrop-filter:blur(14px);border-radius:4px;box-shadow:0 1px 10px #0002;overflow:hidden}
+#change>*{width:45px;height:45px;position:relative}
+#change>*:not(:last-child):after{content:"";position:absolute;bottom:0;width:22px;height:1px;background:#fff3}
+#change>*:hover,#change>*:focus-visible{background:#ffffff2b;color:#fff}
+#show[aria-pressed=false]{color:#a4bdbe}
+#show[aria-pressed=false]:before{content:"";position:absolute;width:25px;height:2px;transform:rotate(45deg);background:#e1e5e3}
+#marker{display:flex;align-items:center;gap:9px;position:absolute;top:22px;left:var(--unit);font-size:13px;font-weight:500;letter-spacing:.035em;z-index:4;background:#0c252ab3;backdrop-filter:blur(12px);padding:8px 14px;border:1px solid #fff3;border-radius:2px}
+#marker:before{content:"";width:7px;height:7px;background:#f19a66;border-radius:50%}
+#north{position:absolute;top:22px;right:var(--unit);z-index:4;color:white;display:flex;flex-direction:column;gap:5px;filter:drop-shadow(0 1px 5px #07212ba8)}
+#needle{height:49px;width:49px;display:grid;place-items:center;border-radius:50%;border:1px solid #fffe;position:relative;background:#102b35a1}
+#needle svg{height:30px;width:30px}
+#needle b{position:absolute;font:600 10px var(--digits);top:-9px;background:#112933bb;color:white;padding:1px 4px;border-radius:50%}
+#azimuth{font-size:12px;letter-spacing:.01em}
+#hotspots{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.jump{display:flex;flex-direction:column;gap:6px;color:white;position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:auto;font-size:13px;text-shadow:0 1px 4px #101e22}
+.jump b{display:block;border-radius:3px;background:#0c2229bb;backdrop-filter:blur(12px);border:1px solid #fff5;padding:6px 12px;font-weight:500}
+.jump i{display:grid;place-items:center;height:29px;width:45px;border-radius:50%;background:#091f28a6;border:2px solid #fff;box-shadow:0 2px 4px #0004}
+.jump i svg{width:25px;stroke-width:2.7}
+.jump:hover{color:white}
+.jump:hover b,.jump:hover i{background:#ab3b27}
+#loading{position:absolute;z-index:6;inset:0;background:#0a252c80;backdrop-filter:blur(9px);display:grid;align-content:center;justify-items:center;gap:12px;padding:15px;text-align:center}
+#loading i{width:28px;height:28px;border:2px solid #fff5;border-top-color:white;border-radius:50%;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+#loading button{color:var(--ink);background:var(--paper);padding:7px 20px;border-radius:3px}
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 14px 70px #0003;border-radius:8px;max-width:94vw;margin:auto;max-height:91vh;max-height:91dvh;overscroll-behavior:contain;scrollbar-width:thin}
+dialog::backdrop{background:#061f2bb0;backdrop-filter:blur(6px)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 28px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:2}
+h2{font:650 24px/1.3 var(--display)}
+.head button{width:39px;height:39px;border:1px solid var(--rule);border-radius:50%}
+#directory{width:min(1250px,94vw)}
+#dirbody{display:grid;grid-template-columns:1.6fr 1fr}
+#left{margin:23px 20px 25px 28px;align-self:center}
+#map{position:relative;background:#e5e6df;aspect-ratio:5/3;isolation:isolate}
+#map .leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:#fff;stroke-linecap:round;stroke-width:1.6px;filter:drop-shadow(0 0 1px #0a1818)}
+#map img{display:block;width:100%;height:100%;object-fit:contain;opacity:.85}
+#map button{position:absolute;width:19px;height:19px;transform:translate(-50%,-50%);border:1px solid white;background:#163c43f5;box-shadow:0 1px 5px #0f151659;border-radius:50%;color:white;font:11px var(--digits);z-index:1}
+#map button[aria-current=true],#map button:hover,#map button:focus-visible,#map button.hover{z-index:2;background:var(--red);box-shadow:0 0 0 5px #9d362342,0 1px 5px #30241e77}
+#map button[data-air=true]{border-radius:3px;background:#764522}
+#map button[aria-current=true]{z-index:3;background:var(--red);transform:translate(-50%,-50%) scale(1.26)}
+#mapname{margin-top:10px;min-height:24px;font-weight:600;color:#25393b}
+#mapnote,.mini{font-size:13px;color:var(--sub);line-height:1.66}
+#index{height:min(70dvh,650px);min-height:300px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border-left:1px solid var(--rule);scroll-padding-top:46px}
+.zone{font-size:13px;line-height:1.5;letter-spacing:.055em;background:var(--paper);margin:0;padding:13px 21px;font-weight:600;color:var(--red);position:sticky;top:0;border-bottom:1px solid var(--rule);z-index:1}
+.row{padding:10px 17px;display:flex;width:100%;justify-content:start;border-bottom:1px solid var(--rule);gap:11px;text-align:left;min-height:65px}
+.row:hover,.row[aria-current=true]{background:#e4e8de;color:var(--ink)}
+.row[aria-current=true]{box-shadow:inset 4px 0 var(--red)}
+.row img{aspect-ratio:5/3;width:85px;object-fit:cover;border-radius:2px}
+.row b{font:12px var(--digits);color:var(--sub)}
+.row span{font-size:14px;letter-spacing:.01em}
+#about{width:536px}
+#manual{padding:22px 27px 30px}
+#manual p{margin:0 0 13px;color:#465c5e}
+#manual strong{color:var(--ink)}
+#manual a{font-size:14px;margin:12px 0 0;border-bottom:1px solid var(--sub);min-height:36px}
+#hint{padding-top:17px;border-top:1px solid var(--rule)}
+@media(max-width:980px){#top .tag,#top .sep{display:none}#dirbody{grid-template-columns:1.32fr 1fr}.row img{width:68px}.row{padding:9px 15px}#map button{width:14px;height:14px;font-size:9px}#left{margin:15px}.jump{font-size:12px}}
+@media(max-width:735px){:root{--nav:60px;--unit:16px}#top{gap:7px}#top a,.tools{gap:9px}#top .title{font-size:16px;letter-spacing:.02em}#top .title b{margin-right:2px}#indexButton{min-width:0;min-height:38px!important;padding:0 12px;gap:6px;font-size:14px}#aboutButton span{display:none}#full{display:none}#north{top:20px}#needle{height:40px;width:40px}#needle svg{height:25px;width:25px}#azimuth{font-size:11px}#marker{font-size:12px;top:16px;padding:6px 10px}#change{right:12px}#change>*{width:40px;height:40px}#hud{gap:15px;bottom:max(18px,env(safe-area-inset-bottom));flex-wrap:wrap}#step{gap:8px;width:100%}#step button{height:45px;flex:1;gap:8px}#info a{font-size:13px;min-height:30px}.counter,#part{font-size:12px}h1{font-size:clamp(23px,6.9vw,30px);margin:5px 0 4px}main:after{background:linear-gradient(#07202f47,transparent 16%,transparent 53%,#061b24d6 97%)}#dirbody{display:block}#left{margin:12px 14px 4px}#map button{width:11px;height:11px;font-size:0}#map button[aria-current=true]{width:15px;height:15px}#mapname{font-size:13px;margin-top:5px}#mapnote{display:none}.head{padding:10px 15px}h2{font-size:21px}.row img{width:79px}.row{min-height:57px}#index{border-left:none;height:max(180px,calc(86dvh - 56vw - 111px));min-height:135px}.zone{padding:11px 16px}#manual{padding:18px}#manual p{font-size:14px}.jump i{width:38px;height:25px}.jump b{font-size:12px;padding:4px 8px}}
+@media(max-width:360px){#top .title b{display:none}#indexButton{padding:0 9px}#top a{gap:5px}#step button{height:42px}.tools{gap:6px}}
+@media(max-height:600px){:root{--nav:45px;--unit:15px}#hud{bottom:13px;flex-wrap:nowrap}#step{width:auto}#step span,#info a,#azimuth,#marker{display:none}#step button{padding:0 13px;height:40px}h1{font-size:22px;margin:1px 0 0}#north{left:var(--unit);right:auto;top:16px}#needle{height:36px;width:36px}#change{transform:translateY(-58%)}#change>*{height:37px;width:40px}#dirbody{display:grid;grid-template-columns:1.35fr 1fr}#index{min-height:128px;height:calc(91dvh - 63px)}.head{padding:6px 15px}#left{margin:6px 12px}#mapnote{display:none}#mapname{font-size:12px;margin-top:4px}.row{gap:6px;padding:6px 8px;min-height:52px}.row img{width:55px}.row span{font-size:12px}.row b{font-size:10px}#map button{width:12px;height:12px;font-size:0}}
+@media(prefers-reduced-motion:reduce){#loading i{animation:none}}
+</style>
+<script defer src="./导览资源/地点.js"></script>
+<script defer src="./导览资源/环景.js"></script>
+</head>
+<body>
+<header id="top">
+ <a href="./00_校园导览.html" aria-label="返回校本部导览" title="返回导览首页"><i data-icon="left"></i><span class="title"><b>铁大</b> 校本部导览</span><span class="sep"></span><span class="tag">360° / MODEL TOUR</span></a>
+ <nav class="tools" aria-label="全景操作">
+  <button id="aboutButton" aria-label="全景使用说明" title="使用说明及保存全景图"><i data-icon="info"></i><span>说明</span></button>
+  <button id="full" aria-label="切换全屏" title="切换全屏"><i data-icon="full"></i></button>
+  <button id="indexButton" title="选择站点"><i data-icon="map"></i>站点图</button>
+ </nav>
+</header>
+<main>
+ <div id="under"></div>
+ <canvas id="world" tabindex="0" aria-label="模型环景，拖动旋转，滚轮缩放，按方向键转动，按数字 0 复位"></canvas>
+ <div id="marker">360° 模型渲染</div>
+ <button id="north" aria-label="转向校园北侧" title="面向校园北侧"><span id="needle"><svg viewBox="0 0 32 32"><path d="M16 0 24 18 16 15 8 18Z" fill="#ff8666"/><path d="M16 32 8 18 16 15 24 18Z" fill="white"/></svg><b>N</b></span><span id="azimuth"></span></button>
+ <nav id="hotspots" aria-label="按方向切换站点"></nav>
+ <div id="change">
+  <button id="plus" aria-label="拉近" title="拉近"><i data-icon="plus"></i></button>
+  <button id="minus" aria-label="拉远" title="拉远"><i data-icon="minus"></i></button>
+  <button id="zero" aria-label="恢复初始视角" title="复位 · 双击画面或按 0"><i data-icon="target"></i></button>
+  <button id="show" aria-label="显示邻近站点" title="显示或隐藏站点" aria-pressed="true"><i data-icon="pin"></i></button>
+ </div>
+ <section id="hud">
+  <div id="info" aria-live="polite"><div><span class="counter"></span><span id="part"></span></div><h1>石家庄铁道大学</h1>
+   <a id="linkModel" href="./00_校园导览.html#model">三维定位<i data-icon="enter"></i></a>
+   <a id="local" hidden href="./新旧场馆对照.html">旧馆对照<i data-icon="enter"></i></a>
+  </div>
+  <nav id="step" aria-label="切换站点"><button id="prev" aria-label="上一站"><i data-icon="left"></i><span>上一站</span></button><button id="next" aria-label="下一站"><span>下一站</span><i data-icon="right"></i></button></nav>
+ </section>
+ <div id="loading"><i></i><span role="status">读取全景图</span><button id="retry" hidden>重新载入</button></div>
+</main>
+<dialog id="directory" aria-labelledby="dirTitle">
+ <div class="head"><h2 id="dirTitle">全景站点图</h2><button data-close aria-label="关闭站点图"><i data-icon="close"></i></button></div>
+ <div id="dirbody"><div id="left"><div id="map"><img src="./导览资源/大图/P76.webp" alt="上北下南的校园正投影"></div><div id="mapname"></div><div id="mapnote">点击地图标记或从列表选择。方形标记表示空中机位。站点之间可跳转，实际通行请以现场为准。</div></div><div id="index"></div></div>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+ <div class="head"><h2 id="aboutTitle">站在校园里环看</h2><button data-close aria-label="关闭说明"><i data-icon="close"></i></button></div>
+ <div id="manual">
+  <p><strong>拖动画面</strong>可以向四周、天空和脚下看。滚轮或双指缩放，双击画面恢复初始视角。点罗盘朝向校园北侧。</p>
+  <p><strong>切换站点</strong>可以点画面中的标记、右下角的上一站和下一站，或在站点图里直接选择。点定位图钉图标可隐藏标记。</p>
+  <p><strong>用键盘</strong>时按方向键转动，+ 和 − 缩放，0 复位，Page Up 和 Page Down 切换站点。</p>
+  <p id="hint"></p>
+  <div class="mini">这些全景由校本部三维模型渲染。建筑、园林和街道综合了不同年份的资料，尺寸和位置不能用于实地导航。</div>
+  <a id="save" download>保存当前站点的 360° 图片<i data-icon="save"></i></a>
+ </div>
+</dialog>
+<noscript>全景浏览需要浏览器允许本地 JavaScript。也可打开校园图集。</noscript>
+</body>
+</html>

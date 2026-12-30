@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; img-src file: data: blob: 'self'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; media-src file: 'self'; object-src 'none'; base-uri 'none'">
+ <meta name="color-scheme" content="light">
+ <meta name="theme-color" content="#f6f4ed">
+ <title>石家庄铁道大学 · 校本部三维图志 · 地标精修版</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='6' fill='%23162f34'/%3E%3Cpath d='M7 40V21h46v19M9 25h42M13 39v-9h34v9M24 32l-9 16m21-16 9 16M20 41h20M17 46h26' stroke='%23f9f4e7' stroke-width='2.3' fill='none'/%3E%3C/svg%3E">
+ <link rel="stylesheet" href="./导览资源/版式.css">
+ <script defer src="./导览资源/地点.js"></script>
+ <script defer src="./导览资源/导览.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">转到当前内容</a>
+<header id="bar">
+ <a class="brand" href="#home" aria-label="校本部图志首页">
+  <svg viewBox="0 0 54 48" width="48" height="44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8">
+   <path d="M2 32V14h50v18M2 18h50M6 32v-9h8v9m26 0v-9h8v9M17 32V21h20v11M3 32h13m22 0h13M24 26 11 44m19-18 13 18M20 33h14M16 38h22M12 43h30M26 7h2M20 7h2M32 7h2"/>
+  </svg>
+  <span><b>石家庄铁道大学</b><small>校本部三维图志</small></span>
+ </a>
+ <nav id="pages" aria-label="主导航">
+  <a data-go="home" href="#home">总览</a>
+  <a data-go="model" href="#model">三维校园</a>
+  <a data-go="map" href="#map">平面地图</a>
+  <a data-go="album" href="#album">机位图集</a>
+  <a href="./地标精修对照.html">精修对照</a>
+  <a data-go="film" href="#film">漫游影片</a>
+ </nav>
+ <button class="bare" id="files" data-i="folder" title="查看工程文件和资料说明">工程文件</button>
+</header>
+<main id="main" tabindex="-1">
+ <section id="home" class="page" aria-label="校园总览" hidden>
+  <div class="hero">
+   <div class="coverbox"><img id="cover" alt="基础教学大楼主塔与两翼"></div>
+   <div class="intro">
+    <span class="kicker"><i></i>河北 · 石家庄<span class="fine"></span>校本部 · 地标精修版</span>
+    <h1>石家庄铁道大学</h1>
+    <p>北二环东路 17 号</p>
+    <div class="join">
+     <a class="button bright" href="#model" data-i="cube">进入三维校园</a>
+     <a class="play" href="#film"><span data-i="play"></span>观看漫游<em>01:27</em></a>
+    </div>
+   </div>
+   <div class="strip">
+    <div class="wrapbar">
+     <div class="cover-caption"><span id="slideidx"></span><span class="rail"></span><button id="cover-name"></button></div>
+     <div class="cover-btns"><button id="back" data-i="prev" aria-label="上一张封面"></button><button id="forward" data-i="next" aria-label="下一张封面"></button></div>
+    </div>
+    <div id="slides" role="group" aria-label="选择首页画面"></div>
+   </div>
+  </div>
+  <div class="homebase">
+   <div class="mainhead"><div><span class="eyebrow">CAMPUS ATLAS</span><h2>校本部总图</h2></div>
+    <a href="#map" class="minor">打开可缩放地图<span data-i="arrow"></span></a></div>
+   <div class="planpreview">
+    <a href="#map" title="查看上北下南的校园地图"><img src="./导览资源/大图/P02.webp" alt="石家庄铁道大学校本部鸟瞰总图，上北下南" loading="lazy"><span data-i="expand"></span></a>
+    <div class="routeplan">
+     <p>从南门进入，沿第一教学楼和沁园向北走，便能到达图书馆。西侧是操场与铁路，东侧是基础教学大楼、学生公寓和食堂。</p>
+     <div id="homerows"></div>
+    </div>
+   </div>
+   <div class="mainhead"><div><span class="eyebrow">CAMPUS VIEWS</span><h2>从楼下看铁大</h2></div>
+    <a href="#album" class="minor">全部 128 个机位<span data-i="arrow"></span></a></div>
+   <div id="picks" class="photogrid"></div>
+   <footer>石家庄铁道大学 · 校本部外观复原<span>场景以公开影像为参照，尺寸为近似值</span></footer>
+  </div>
+ </section>
+ <section id="studio" class="page" hidden aria-label="校园交互导览">
+  <aside id="side" aria-label="地点索引">
+   <div class="sideinner">
+    <div id="place-index">
+     <div class="topside">
+      <div class="titleline"><h2>校园索引</h2><span class="stat" id="total">85 处</span><button class="mobileOnly square" aria-label="收起索引" data-i="x" id="fold"></button></div>
+      <label class="search" data-i="search"><input type="search" id="query" aria-label="搜索地点" placeholder="搜索楼名、别称或编号" autocomplete="off"></label>
+      <div class="groupbar" id="groups"></div>
+     </div>
+     <div id="place-list" aria-live="polite"></div>
+    </div>
+    <div id="detail" hidden></div>
+   </div>
+  </aside>
+  <div class="stage" id="stage">
+   <div id="world" class="viewport" hidden>
+    <canvas aria-label="可旋转和缩放的三维校本部模型，可用方向键旋转、加减键缩放，地点索引可定位建筑" tabindex="0"></canvas>
+    <div id="assetState" role="status" aria-live="polite" hidden></div>
+    <div id="assetViews" class="segmented" role="group" aria-label="单体近景机位" hidden></div>
+    <div id="tracker" hidden><span></span></div>
+    <div id="preparing" class="notice" role="status" hidden><div class="loader"></div><span>读取本地模型</span></div>
+    <div id="fail" class="notice" hidden><strong>三维视图暂时无法打开</strong><p></p><a href="#map" class="button">查看平面地图</a></div>
+   </div>
+   <div id="plan" class="viewport" tabindex="0" aria-label="校园平面地图，可用方向键平移，加减键缩放" hidden>
+    <div id="sheet"><img alt="校本部正射地图" id="map-img" draggable="false"></div>
+    <div id="markers"></div>
+   </div>
+   <div class="toolbar">
+    <button class="mobileOnly searchpin" id="reveal" data-i="search">找楼</button>
+    <div class="segmented" id="zone" aria-label="选择模型范围">
+     <button data-val="base" aria-pressed="true">校本部</button><button data-val="ext" aria-pressed="false">含东门与家属院</button>
+    </div>
+    <button data-i="layers" class="square" id="layers" aria-label="图层设置" aria-expanded="false" title="图层设置"></button>
+    <div id="layeropts" hidden>
+     <div id="l3"><label><input type="checkbox" id="trees" checked>树木与灌丛</label><label><input type="checkbox" id="light" checked>日照阴影</label></div>
+     <div id="l2"><label><input type="checkbox" id="pins" checked>地点标记</label></div>
+     <a id="switch" href="#map" data-i="map">切换视图</a>
+    </div>
+   </div>
+   <button id="north" title="上北下南俯视" aria-label="上北下南俯视">
+    <span>北</span><svg viewBox="0 0 30 40" width="23" height="31" aria-hidden="true"><path fill="#b74430" d="M15 1 24 21 15 17 6 21Z"/><path fill="#537072" d="M15 39 24 19 15 23 6 19Z"/></svg>
+   </button>
+   <div id="tools">
+    <button data-i="plus" id="in" title="放大" aria-label="放大"></button>
+    <button data-i="minus" id="out" title="缩小" aria-label="缩小"></button>
+    <button data-i="turn" id="rotate" title="旋转 45 度" aria-label="旋转 45 度"></button>
+    <button data-i="fit" id="reset" title="返回全景" aria-label="返回全景"></button>
+    <button data-i="expand" id="full" title="切换全屏" aria-label="切换全屏"></button>
+   </div>
+   <button id="construct" data-i="play" hidden title="播放 30 秒三维演示，也可以手动拖动">从线稿到校园</button>
+   <div id="progression" hidden role="group" aria-label="从线稿到校园，30 秒三维演示">
+    <button id="togglebuild" aria-label="播放"></button>
+    <div class="timeline">
+     <div><b id="phase">校园线稿</b><span id="elapsed"></span></div>
+     <input type="range" id="scrub" min="0" max="300" step="1" value="0" aria-label="三维演示进度">
+    </div>
+    <button id="endbuild" data-i="x" aria-label="关闭三维演示" title="回到浏览模式"></button>
+   </div>
+   <div id="mapscale" hidden><span></span></div>
+   <span class="footnote" id="hint"></span>
+   <button id="mobsel" class="mobileOnly" hidden></button>
+  </div>
+ </section>
+ <section id="album" class="page" aria-label="校园机位图集" hidden>
+  <div class="homebase">
+   <div class="mainhead"><div><span class="eyebrow">BLENDER / 01 — 128</span><h1>机位图集</h1></div>
+    <label class="search" data-i="search"><input id="picquery" type="search" placeholder="搜索地点或机位，如 P03" autocomplete="off" aria-label="搜索图集"></label>
+   </div>
+   <div class="barline"><div id="picgroups" class="groupbar"></div><span id="found" aria-live="polite"></span></div>
+   <div id="pictures" class="photogrid"></div>
+   <footer>全部图像由本项目的 Blender 场景渲染<span>按机位号可在工程中找到对应相机</span></footer>
+  </div>
+ </section>
+ <section id="film" class="page" aria-label="校园漫游影片" hidden>
+  <div class="cinema">
+   <div class="mainhead"><div><span class="eyebrow">CAMPUS FILM</span><h1>铁大漫游</h1></div>
+    <a class="minor" href="./铁大漫游.mp4" target="_blank" rel="noopener">打开原片<span data-i="external"></span></a>
+   </div>
+   <div class="screen"><div class="player">
+    <video id="movie" controls playsinline poster="./导览资源/大图/P77.webp" preload="none" title="铁大漫游，22 个校园镜头与器乐配乐"></video>
+    <div class="screenfoot"><strong id="chapter"></strong><a class="minor" id="there" href="#model" data-i="cube">在三维中查看</a></div>
+    <p class="movieinfo">87 秒　·　22 个镜头　·　2560 × 1440　·　24 帧/秒</p>
+   </div>
+   <div class="chapters" aria-label="选择镜头"><h2>镜头目录</h2><div id="chapters"></div></div></div>
+  </div>
+ </section>
+</main>
+<dialog id="drawer" aria-labelledby="projecttitle">
+ <button class="dismiss square" data-i="x" aria-label="关闭文件列表"></button>
+ <div class="fileinner">
+  <span class="eyebrow">PROJECT FILES</span><h2 id="projecttitle">工程文件</h2>
+  <p>用 Blender 打开主工程可编辑校园。三维导览先载入轻量模型，选中十处地标之一即可查看该处精修网格。点「单独查看」可隐藏周边、旋转单体和切到入口近景。</p>
+  <div id="filelinks">
+   <a href="./石家庄铁道大学_校本部.blend" download><b>校本部主工程</b><span>BLEND</span><i data-i="down"></i></a>
+   <a href="./工具/地标单体.blend" download><b>十处地标 · 单体集合</b><span>BLEND</span><i data-i="down"></i></a>
+   <a href="./工具/地标单体索引.jpg" target="_blank" rel="noopener"><b>单体全貌与机位编号</b><span>JPG</span><i data-i="external"></i></a>
+   <a href="./从线稿到校园.blend" download><b>从线稿到校园 · 动画工程</b><span>BLEND</span><i data-i="down"></i></a>
+   <a href="./铁大校本部_轻量版.glb" download><b>三维轻量版</b><span>GLB</span><i data-i="down"></i></a>
+   <a href="./铁大漫游.mp4" target="_blank" rel="noopener"><b>铁大漫游</b><span>87 秒 · MP4</span><i data-i="external"></i></a>
+   <a href="./从线稿到校园.mp4" target="_blank" rel="noopener"><b>从线稿到校园</b><span>30 秒 · MP4</span><i data-i="external"></i></a>
+   <a href="./地标精修对照.html"><b>地标精修对照</b><span>10 处 · 同机位</span><i data-i="external"></i></a>
+   <a href="./新旧场馆对照.html" target="_blank" rel="noopener"><b>新旧场馆对照</b><span>俯视 · 街景</span><i data-i="external"></i></a>
+   <a href="./校园图集/" target="_blank" rel="noopener"><b>全分辨率图集</b><span>128 张</span><i data-i="external"></i></a>
+   <a href="./校本部定位图.png" target="_blank" rel="noopener"><b>85 处地点定位图</b><span>PNG</span><i data-i="external"></i></a>
+   <a href="./校本部定位图.pdf" target="_blank" rel="noopener"><b>定位图打印版</b><span>A2 PDF</span><i data-i="external"></i></a>
+   <a href="./校本部图册.pdf" target="_blank" rel="noopener"><b>图册、楼名索引与精修对照</b><span>PDF</span><i data-i="external"></i></a>
+   <a href="./工具/校本部地点索引.csv" download><b>地点、模型尺寸与机位索引</b><span>CSV</span><i data-i="down"></i></a>
+   <a href="./使用说明.md" target="_blank" rel="noopener"><b>场景与相机使用说明</b><span>MD</span><i data-i="external"></i></a>
+  </div>
+  <p class="small">这是校本部外观复原项目。各处影像拍摄于不同年份，少数楼名和未拍到的背立面、屋面按可见资料推定。尺寸不用于施工、测绘或实际导航。</p>
+  <p class="small">所有文件均在本地。移动导览时，请一同保留“校园图集”“导览资源”和“工具”文件夹。</p>
+ </div>
+</dialog>
+<dialog id="lightbox" aria-labelledby="pictitle">
+ <div class="viewer">
+  <div class="vhead"><div><span id="picid"></span><h2 id="pictitle"></h2></div>
+   <div class="vactions"><button data-i="zoom" id="zoomimage" title="查看原尺寸 / 适配窗口" aria-label="切换图片缩放"></button><a id="original" data-i="external" title="新窗口打开原图" aria-label="新窗口打开原图" target="_blank" rel="noopener"></a><button class="dismiss" data-i="x" aria-label="关闭图片"></button></div>
+  </div>
+  <div id="picture"><img id="large" draggable="false" alt=""></div>
+  <button class="switch prev" data-i="prev" id="prevpic" aria-label="上一张"></button>
+  <button class="switch next" data-i="next" id="nextpic" aria-label="下一张"></button>
+  <div class="vfoot"><span id="picstat"></span><div id="related"></div><span id="piccount"></span></div>
+ </div>
+</dialog>
+<noscript>请允许浏览器运行本地 JavaScript 以使用校园导览。也可以直接打开同一文件夹内的 Blender 主工程、图集和漫游影片。</noscript>
+</body></html>
